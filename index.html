@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanFlex| Part-Time Cleaning Jobs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-blue: #0066cc;
+            --primary-green: #00a896;
+            --accent-teal: #02c39a;
+            --dark-gray: #2b2d42;
+            --medium-gray: #666;
+            --light-gray: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--dark-gray);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-left: 12px;
+            color: var(--primary-green);
+        }
+        
+        .logo span {
+            color: var(--primary-blue);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary-green), var(--accent-teal));
+            color: var(--white);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0, 168, 150, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 168, 150, 0.4);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1595078475328-1ab05d0a6a0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            color: var(--dark-gray);
+        }
+        
+        .hero h1 span {
+            color: var(--primary-green);
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--medium-gray);
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--medium-gray);
+        }
+        
+        /* Benefits Section */
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .section-header h2 span {
+            color: var(--primary-green);
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--medium-gray);
+        }
+        
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .benefit-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--primary-green);
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+        
+        .benefit-icon {
+            background-color: rgba(0, 168, 150, 0.1);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--primary-green);
+            font-size: 2rem;
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Job Types */
+        .job-types {
+            background-color: var(--light-gray);
+        }
+        
+        .jobs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .job-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .job-image {
+            height: 200px;
+            background: linear-gradient(rgba(0, 102, 204, 0.8), rgba(0, 168, 150, 0.8));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 4rem;
+        }
+        
+        .job-content {
+            padding: 30px;
+        }
+        
+        .job-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+        
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+        
+        .job-meta span {
+            background: rgba(0, 168, 150, 0.1);
+            color: var(--primary-green);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* How it works */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 50px;
+        }
+        
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: var(--primary-green);
+            z-index: 1;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            width: 20%;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-green);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        .step h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Testimonials */
+        .testimonials-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 30px;
+            padding: 20px 0;
+            scrollbar-width: none;
+        }
+        
+        .testimonials-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .testimonial {
+            min-width: 300px;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: var(--shadow);
+            flex: 1;
+            border-left: 4px solid var(--primary-green);
+        }
+        
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            position: relative;
+        }
+        
+        .testimonial-content:before {
+            content: """;
+            font-size: 5rem;
+            position: absolute;
+            top: -25px;
+            left: -15px;
+            color: rgba(0, 168, 150, 0.1);
+            font-family: serif;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(to right, var(--primary-blue), var(--primary-green));
+            color: var(--white);
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .cta-section h2 {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 70px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-green);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-green);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-green);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .process-steps::before {
+                display: none;
+            }
+            
+            .step {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .cta-button {
+                padding: 10px 20px;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Flexible <span>Part-Time</span> Cleaning Jobs</h1>
+                <p>Earn competitive pay with flexible hours that fit your schedule. Join our team of professional cleaners today!</p>
+                <a href="#apply" class="cta-button">Apply Now - It's Free</a>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">$18-25</div>
+                        <div class="stat-label">Per Hour</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Happy Cleaners</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">Flexible</div>
+                        <div class="stat-label">Scheduling</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section" id="benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose <span>CleanFlex</span>?</h2>
+                <p>We're committed to making your part-time cleaning job rewarding and flexible.</p>
+            </div>
+            <div class="benefits">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3>Competitive Pay</h3>
+                    <p>Earn $18-25 per hour based on experience and job type. Weekly payments via direct deposit.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Flexible Hours</h3>
+                    <p>Choose shifts that fit your schedule - mornings, afternoons, evenings, or weekends.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <h3>Work When You Want</h3>
+                    <p>Accept jobs through our app whenever you're available. No minimum hours required.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Insurance Coverage</h3>
+                    <p>All jobs include liability insurance for your peace of mind.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Supplies Provided</h3>
+                    <p>We provide all cleaning supplies and equipment - just bring yourself!</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Supportive Team</h3>
+                    <p>24/7 support team to help with any questions or issues that arise.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Types Section -->
+    <section class="section job-types" id="jobs">
+        <div class="container">
+            <div class="section-header">
+                <h2>Available <span>Cleaning</span> Positions</h2>
+                <p>Find the perfect cleaning job for your skills and schedule.</p>
+            </div>
+            <div class="jobs-container">
+                <div class="job-card">
+                    <div class="job-image">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="job-content">
+                        <h3>Residential Cleaner</h3>
+                        <div class="job-meta">
+                            <span>Flexible Hours</span>
+                            <span>$18-22/hr</span>
+                            <span>Part-Time</span>
+                        </div>
+                        <p>Clean private homes and apartments. Tasks include dusting, vacuuming, mopping, and bathroom cleaning.</p>
+                        <a href="https://go4affm.com/c/?p=39185&o=18654" class="cta-button" style="margin-top: 20px; display: inline-block;">Apply Now</a>
+                    </div>
+                </div>
+                <div class="job-card">
+                    <div class="job-image">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="job-content">
+                        <h3>Office Cleaner</h3>
+                        <div class="job-meta">
+                            <span>Evening Shifts</span>
+                            <span>$19-23/hr</span>
+                            <span>Part-Time</span>
+                        </div>
+                        <p>Clean commercial office spaces after business hours. Includes emptying trash, cleaning surfaces, and sanitizing.</p>
+                        <a href="https://go4affm.com/c/?p=39185&o=18654" class="cta-button" style="margin-top: 20px; display: inline-block;">Apply Now</a>
+                    </div>
+                </div>
+                <div class="job-card">
+                    <div class="job-image">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <div class="job-content">
+                        <h3>Deep Clean Specialist</h3>
+                        <div class="job-meta">
+                            <span>Project-Based</span>
+                            <span>$22-25/hr</span>
+                            <span>Flexible</span>
+                        </div>
+                        <p>Perform deep cleaning tasks including grout cleaning, oven cleaning, and detailed bathroom sanitization.</p>
+                        <a href="https://go4affm.com/c/?p=39185&o=18654" class="cta-button" style="margin-top: 20px; display: inline-block;">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section" id="process">
+        <div class="container">
+            <div class="section-header">
+                <h2>How <span>CleanFlex</span> Works</h2>
+                <p>Getting started with your part-time cleaning job is simple</p>
+            </div>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Apply Online</h4>
+                    <p>Complete our simple application form - no resume needed!</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Quick Training</h4>
+                    <p>Complete our 2-hour online training at your convenience</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Background Check</h4>
+                    <p>We run a free background check for client safety</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Start Working</h4>
+                    <p>Accept jobs through our app and get paid weekly</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our <span>Cleaners</span> Say</h2>
+                <p>Hear from our team about their CleanFlex experience.</p>
+            </div>
+            <div class="testimonials-container">
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        "I've been working with CleanFlex for 8 months while in college. The flexibility is perfect - I can work around my class schedule and still make great money."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">MJ</div>
+                        <div>
+                            <h4>Maria Johnson</h4>
+                            <p>Residential Cleaner, 8 months</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        "After being a stay-at-home mom for years, CleanFlex gave me the perfect opportunity to re-enter the workforce on my terms. I love setting my own hours!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">SR</div>
+                        <div>
+                            <h4>Sarah Rodriguez</h4>
+                            <p>Office Cleaner, 1 year</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        "The pay is excellent and the app makes it so easy to find jobs near me. I typically make $800-1000 per week working 25-30 hours."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">DK</div>
+                        <div>
+                            <h4>David Kim</h4>
+                            <p>Deep Clean Specialist, 2 years</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="apply">
+        <div class="container">
+            <h2>Ready to Start Earning?</h2>
+            <p>Join our team of professional cleaners and enjoy flexible work with competitive pay.</p>
+            <a href="https://go4affm.com/c/?p=39185&o=18654" class="cta-button">Apply for Part-Time Cleaning Jobs</a
+            <p style="margin-top: 20px; font-size: 0.9rem;">No experience required - training provided!</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CleanFlex</h3>
+                    <p style="color: #aaa; margin-bottom: 20px;">Providing flexible, well-paying cleaning jobs with the freedom to work when you want.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#benefits">Benefits</a></li>
+                        <li><a href="#jobs">Job Types</a></li>
+                        <li><a href="#process">How It Works</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Job Locations</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">New York</a></li>
+                        <li><a href="#">Los Angeles</a></li>
+                        <li><a href="#">Chicago</a></li>
+                        <li><a href="#">Houston</a></li>
+                        <li><a href="#">Miami</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone-alt" style="margin-right: 10px;"></i> (888) 555-CLEAN</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> jobs@cleanflex.com</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> 123 Clean Street, Boston, MA</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 CleanFlex. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
